@@ -1,6 +1,6 @@
 {
   "name": "scribbletune",
-  "version": "3.4.4",
+  "version": "3.4.5",
   "description": "Create music with JavaScript and Node.js!",
   "main": "./index.js",
   "types": "index.d.ts",
@@ -8,9 +8,9 @@
     "doc": "npx typedoc --out docs src/ src/typings.d.ts",
     "doc:json": "npx typedoc --json typedoc-out.json src",
     "test": "jest --coverage",
-    "build:node": "npx webpack",
-    "build:browser": "TARGET=browser npx webpack",
-    "build": "npm t && npm run build:node && npm run build:browser",
+    "build:node": "node init && npx webpack",
+    "build:browser": "node init && TARGET=browser npx webpack",
+    "build": "node init && npm t && npm run build:node && npm run build:browser",
     "watch:browser": "TARGET=browser npx webpack --watch",
     "watch:node": "npx webpack --watch",
     "rebuild": "rm -rf node_modules; rm package-lock.json; npm i; npm run build"
